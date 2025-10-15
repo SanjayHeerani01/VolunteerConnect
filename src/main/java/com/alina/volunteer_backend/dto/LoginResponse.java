@@ -11,7 +11,6 @@ public class LoginResponse {
         this.token = token;
     }
 
-    // Getter
 }
 
 

@@ -17,8 +17,7 @@ import java.util.List;
 public class JwtService {
 
     private static final String SECRET = "mysecretkey12345678"; // Use a strong key
-    private static final long EXPIRATION = 86400000; // 1 day
-
+    private static final long EXPIRATION = 1000 * 60 * 60; // 1 day
     public String generateToken(Users user) {
         return Jwts.builder()
                 .setSubject(user.getEmail())
@@ -32,7 +31,6 @@ public class JwtService {
     public String extractEmail(String token) {
         return Jwts.parser().setSigningKey(SECRET).parseClaimsJws(token).getBody().getSubject();
     }
-
     public boolean validateToken(String token, UserDetails userDetails) {
         String email = extractEmail(token);
         return email.equals(userDetails.getUsername());

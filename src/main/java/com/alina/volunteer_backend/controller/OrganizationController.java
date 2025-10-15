@@ -22,7 +22,7 @@ public class OrganizationController {
     private UserRepository userRepository;
 
     @GetMapping("/getorganizationDashbaord")
-    public OrganizationRegisterRequest getOrganizationDashbaord(@RequestHeader("Authorization") String token){
+    public OrganizationRegisterRequest getOrganizationDashboard(@RequestHeader("Authorization") String token){
         try{
             String jwt = token.substring(7);
             String email = jwtService.extractEmail(jwt);

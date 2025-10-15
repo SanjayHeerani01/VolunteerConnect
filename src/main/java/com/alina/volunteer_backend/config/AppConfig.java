@@ -1,6 +1,5 @@
 package com.alina.volunteer_backend.config;
 
-import com.alina.volunteer_backend.components.CustomHandler;
 import com.alina.volunteer_backend.services.CustomService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -21,9 +20,6 @@ public class AppConfig {
     @Autowired
     private CustomService customService;
 
-    @Autowired
-    private CustomHandler successHandler;
-
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
@@ -36,7 +32,6 @@ public class AppConfig {
                         .userInfoEndpoint(userInfo -> userInfo
                                 .userService(customService)
                         )
-                        .successHandler(successHandler)
                 );
         return http.build();
     }

@@ -1,12 +1,17 @@
 package com.alina.volunteer_backend.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Data
@@ -24,8 +29,15 @@ public class Organization {
 
     @OneToOne
     @MapsId
+    @JsonBackReference("No-Special")
     private Users user;
 
-    @OneToMany(mappedBy = "organization", cascade = CascadeType.ALL)
-    private List<Project> projects = new ArrayList<>();
+    @ManyToMany(mappedBy = "organizations")
+//    @JsonManagedReference("Organization-Volunteer")
+    private Set<Volunteer> volunteers = new HashSet<>();
+
+
+    @OneToMany(mappedBy = "organization")
+    @JsonManagedReference("Something-new")
+    private List<Project> projects;
 }
